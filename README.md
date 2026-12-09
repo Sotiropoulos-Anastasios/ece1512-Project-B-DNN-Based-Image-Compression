@@ -86,7 +86,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install jupyterlab ipykernel
 ```
 
-The notebooks can use CUDA when available; otherwise CPU execution is supported by the code but can be considerably slower. Run the JPEG notebook **from its own folder**, because its setup cell resolves the dataset relative to the notebook module.
+The notebooks can use CUDA when available; otherwise CPU execution is supported by the code but can be considerably slower.
 
 ## Dataset and split protocol
 
@@ -148,8 +148,8 @@ The executed notebook logged 789 mini-batches per epoch. Validation restored PSN
 - **PSNR:** compute per-image RGB mean squared error with pixel range `[0,1]`, convert to dB, then average the image scores. The implementation clamps MSE below `1e-10`, capping the perfect-match score at 100 dB.
 - **SSIM for the reported notebook results:** custom RGB SSIM using an `11×11` Gaussian kernel with `sigma=1.5`, `C1=(0.01)^2`, and `C2=(0.03)^2`; average across batch, channels and valid spatial positions. 
 - **JPEG BPP:** measured from the actual JPEG bytes for the clean `256×256` crop, *including file headers*, using `8 × JPEG_file_bytes / (256 × 256)`. Encode with `subsampling=0`, `optimize=False` and the evaluated `Q`.
-- **Restoration bitrate:** JPEG post-processing changes only the decoded pixels, not the stored JPEG bitstream. The CNN and JPEG baseline thus have the **same input JPEG BPP at a given Q**. Do not substitute the size of a saved PNG restoration image for the original JPEG bitstream bitrate.
-
+- **Restoration bitrate:** JPEG post-processing changes only the decoded pixels, not the stored JPEG bitstream. The CNN and JPEG baseline thus have the **same input JPEG BPP at a given Q**.
+- 
 ### Reported held-out test results
 
 These values are transcribed from the **executed** `JPEG_Restoration_Student.ipynb` and correspond to 1,576 center crops at each quality factor:
